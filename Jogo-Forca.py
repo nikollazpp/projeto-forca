@@ -59,16 +59,19 @@ while tentativas > 0:
 
     # se o jogador chutar uma palavra inteira
     if len(palavra_escolhida) > 1:
+        #se a palavra for a que o computador escolhei vc ganha
         if palavra_escolhida == palavra_escolhida_computador:
             falar = list(palavra_escolhida_computador)
             print("PARABÉNS, VOCÊ ACERTOU!")
             print("A palavra era:", palavra)
             break
         else:
+            #se não vc perde uma chance e ele vai printar que errou a palavra
             tentativas -= 1
             print("Errou a palavra!")
             print("Vai de novo!")
     else:
+        #se a placavra escolhida for igual a palavra do computador ele vai printar acertou
         if palavra_escolhida in palavra_escolhida_computador:
             print("Acertou!")
             for i in range(len(palavra_escolhida_computador)):
@@ -78,12 +81,12 @@ while tentativas > 0:
             tentativas -= 1
             print("Errou!")
             print("Vai de novo!")
-
+    #onde se o jogador erar ele vai mostar qual letra ele tinha digitado 
     if len(palavra_escolhida) == 1 and palavra_escolhida.isalpha() and palavra_escolhida not in oque_o_jogador_chutou:
         oque_o_jogador_chutou.append(palavra_escolhida)
         print("Palavras Escolhidas:", ", ".join(oque_o_jogador_chutou))
 
-    #não juntar no else
+    
     print(" ".join(falar))
     print("Chance:", tentativas,"/6")
     print("==============================")
@@ -99,6 +102,5 @@ while tentativas > 0:
 
 # Se as 6 chances acabarem
 if tentativas == 0:
-
     print("Você perdeu!")
     print("A palavra era:", palavra)
